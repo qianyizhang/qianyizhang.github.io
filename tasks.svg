@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 96" fill="none" stroke="#a94416">
+  <path fill="#ffe3c8" stroke="none" d="M0 0h144v96H0z"/>
+  <defs>
+    <g id="cube" stroke-linejoin="round" stroke-width="1.4">
+      <path fill="#fff2de" d="M0 -10 18 0 0 10 -18 0Z"/>
+      <path fill="#ffad6e" d="M-18 0 0 10V31L-18 21Z"/>
+      <path fill="#be4814" d="M18 0 0 10V31L18 21Z"/>
+    </g>
+  </defs>
+  <use href="#cube" x="72" y="16"/>
+  <use href="#cube" x="52" y="27"/>
+  <use href="#cube" x="92" y="27"/>
+  <use href="#cube" x="32" y="38"/>
+  <use href="#cube" x="72" y="38"/>
+  <use href="#cube" x="112" y="38"/>
+  <use href="#cube" x="52" y="49"/>
+  <use href="#cube" x="92" y="49"/>
+  <use href="#cube" x="72" y="60"/>
+  <use href="#cube" x="72" y="15"/>
+</svg>

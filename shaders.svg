@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 96" fill="none" stroke="#354abc">
+  <path fill="#e2e6fc" stroke="none" d="M0 0h144v96H0z"/>
+  <g transform="translate(72 48) rotate(-28)">
+  <ellipse rx="47" ry="1.5"/>
+  <ellipse rx="47" ry="4.4"/>
+  <ellipse rx="47" ry="7.4"/>
+  <ellipse rx="47" ry="10.3"/>
+  <ellipse rx="47" ry="13.1"/>
+  <ellipse rx="47" ry="15.9"/>
+  <ellipse rx="47" ry="18.7"/>
+  <ellipse rx="47" ry="21.3"/>
+  <ellipse rx="47" ry="23.9"/>
+  <ellipse rx="47" ry="26.4"/>
+  <ellipse rx="47" ry="28.8"/>
+  <ellipse rx="47" ry="31.1"/>
+  <ellipse rx="47" ry="33.2"/>
+  <ellipse rx="47" ry="35.3"/>
+  <ellipse rx="47" ry="37.1"/>
+  <ellipse rx="47" ry="38.9"/>
+  <ellipse rx="47" ry="40.5"/>
+  <ellipse rx="47" ry="41.9"/>
+  <ellipse rx="47" ry="43.1"/>
+  <ellipse rx="47" ry="44.2"/>
+  <ellipse rx="47" ry="45.1"/>
+  <ellipse rx="47" ry="45.9"/>
+  <ellipse rx="47" ry="46.4"/>
+  <ellipse rx="47" ry="46.8"/>
+  <ellipse rx="47" ry="47"/>
+  <path stroke-width="2" d="M-47 0H47"/>
+  </g>
+</svg>

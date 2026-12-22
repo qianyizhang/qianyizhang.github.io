@@ -1,0 +1,10 @@
+# Project index
+
+[Open the index](https://qianyizhang.github.io/) or open [index.html](index.html) locally. No build or package installation is needed.
+
+## Add a project
+
+1. Copy one `<li>` in [index.html](index.html). The list is curated by hand.
+2. Update the title, description, published URL, repository URL and source link’s accessible label. Replace the illustration with a 3:2 SVG or reuse an existing one.
+3. Open the file in a browser. Check both links and tab through the page.
+4. Commit and push to `main`. GitHub Pages publishes the repository root. Check the [deployment](https://github.com/qianyizhang/qianyizhang.github.io/actions) and the live index.
