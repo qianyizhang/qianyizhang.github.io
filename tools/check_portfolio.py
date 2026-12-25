@@ -397,6 +397,7 @@ def check_html_document(
     live_url: str | None = None,
     extra_texts: list[str] | None = None,
     check_remote_favicon: bool = False,
+    check_dom_features: bool = True,
 ) -> list[Issue]:
     issues: list[Issue] = []
 
@@ -477,7 +478,7 @@ def check_html_document(
                         )
                     )
 
-    if not is_index and repo_name:
+    if check_dom_features and not is_index and repo_name:
         all_links = list(doc.links)
         combined_text = "\n".join([doc.raw_text, *(extra_texts or [])])
 
@@ -519,24 +520,25 @@ def check_html_document(
                     )
                 )
 
-    combined_for_i18n = "\n".join([doc.raw_text, *(extra_texts or [])])
-    has_zh_toggle = bool(
-        re.search(r"""中文""", combined_for_i18n)
-        and re.search(
-            r"""(id=["']?(?:lang-toggle|language)["']?|class(?:Name)?=["'][^"']*(?:lang-btn|sc-lang-btn|lang-toggle)[^"']*["'])""",
-            combined_for_i18n,
-        )
-    )
-    if not has_zh_toggle:
-        issues.append(
-            Issue(
-                target,
-                "i18n-zh-toggle",
-                "error",
-                "Missing quiet bilingual 中文/EN toggle button.",
-                hint='Add a quiet <button type="button" class="lang-btn" id="lang-toggle">中文</button> that switches copy, title, description, and html[lang].',
+    if check_dom_features:
+        combined_for_i18n = "\n".join([doc.raw_text, *(extra_texts or [])])
+        has_zh_toggle = bool(
+            re.search(r"""中文""", combined_for_i18n)
+            and re.search(
+                r"""(id=["']?(?:lang-toggle|language)["']?|class(?:Name)?=["'][^"']*(?:lang-btn|sc-lang-btn|lang-toggle)[^"']*["'])""",
+                combined_for_i18n,
             )
         )
+        if not has_zh_toggle:
+            issues.append(
+                Issue(
+                    target,
+                    "i18n-zh-toggle",
+                    "error",
+                    "Missing quiet bilingual 中文/EN toggle button.",
+                    hint='Add a quiet <button type="button" class="lang-btn" id="lang-toggle">中文</button> that switches copy, title, description, and html[lang].',
+                )
+            )
 
     return issues
 
@@ -824,6 +826,25 @@ try {{
         issues.push({{ target: label, rule: 'browser-health', severity: 'error', message: `Horizontal overflow (${{overflow}}px) at ${{w}}x${{h}}` }});
       }}
     }}
+    const toggle = page.locator('#lang-toggle, #language, .sc-lang-btn, .lang-toggle, .lang-btn').first();
+    if (await toggle.count() === 0) {{
+      issues.push({{ target: label, rule: 'i18n-zh-toggle', severity: 'error', message: 'Rendered DOM missing quiet 中文/EN toggle button' }});
+    }} else {{
+      await toggle.click();
+      await page.waitForTimeout(200);
+      const htmlLang = await page.evaluate(() => document.documentElement.lang);
+      if (!/^zh/i.test(htmlLang)) {{
+        issues.push({{ target: label, rule: 'i18n-zh-toggle', severity: 'error', message: `Clicking language toggle did not switch html[lang] to zh (got ${{htmlLang}})` }});
+      }}
+      for (const [w, h] of [[1280, 900], [390, 844]]) {{
+        await page.setViewportSize({{ width: w, height: h }});
+        await page.waitForTimeout(150);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        if (overflow > 1) {{
+          issues.push({{ target: label, rule: 'browser-health', severity: 'error', message: `Horizontal overflow in zh (${{overflow}}px) at ${{w}}x${{h}}` }});
+        }}
+      }}
+    }}
     await page.close();
   }}
 }} finally {{
@@ -949,6 +970,7 @@ def audit_portfolio(
                     live_url=card.live_url,
                     extra_texts=extra_texts,
                     check_remote_favicon=True,
+                    check_dom_features=not browser,
                 )
             )
 
