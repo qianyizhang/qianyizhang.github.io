@@ -5,7 +5,7 @@ description: Audit, scaffold, or onboard GitHub Pages sites in the qianyizhang.g
 
 # Pages portfolio
 
-Treat [index.html](../../../index.html) as the portfolio roster and [DESIGN.md](../../../DESIGN.md) as the visual contract. Run the checker first; fix failures in each owning repo.
+Treat [index.html](../../../index.html) as the portfolio roster, [DESIGN.md](../../../DESIGN.md) as the visual contract, and [PREFERENCES.md](../../../PREFERENCES.md) as the editorial and copy guide. Run the checker first; fix failures in each owning repo.
 
 ## Audit
 

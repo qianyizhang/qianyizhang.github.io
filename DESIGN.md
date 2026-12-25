@@ -1,6 +1,6 @@
 # Simplex
 
-A project index for qianyizhang. Let the illustrations identify the subjects and let the titles open the work. Keep source links independent and summaries short.
+A project index for qianyizhang. Let the illustrations identify the subjects and let the titles open the work. Keep source links independent and summaries short. See [PREFERENCES.md](PREFERENCES.md) for editorial, bilingual copy, and portfolio-wide conventions.
 
 ## Folded S
 
@@ -19,7 +19,7 @@ Keep the avatar square for upload. Its internal margins accommodate a circular c
 
 Load [design/tokens.css](design/tokens.css) before [style.css](style.css). Tokens follow the system appearance. Use paper and ink for reading, muted ink for descriptive text, primary green for actions and focus, and orange for the title period. Keep the original colors of project figures.
 
-- Use serif type for the page title, system sans for project titles and summaries, and mono for category labels.
-- Keep 3:2 project illustrations in three columns above 50rem. Use compact rows below that and full-width descriptions through 32rem.
-- Make the title and figure one destination. Keep the source link separately keyboard accessible. Number projects by list order.
+- Use serif type for the page and section titles, system sans for project titles and summaries, and mono for category labels.
+- Group original work above remixes: show 3:2 original illustrations in two prominent columns above 50rem (stacked feature cards below that), and remixes in three quieter columns above 50rem (compact rows below that, with full-width descriptions through 32rem).
+- Make the title and figure one destination. Keep the source link separately keyboard accessible. Number projects continuously across sections.
 - Test both color schemes, narrow screens, keyboard focus and long labels. Keep the page usable directly from disk without scripts or a build step.

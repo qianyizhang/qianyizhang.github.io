@@ -42,10 +42,37 @@ class PortfolioCheckTests(unittest.TestCase):
         index_html = (ROOT / "index.html").read_text(encoding="utf-8")
         cards = cp.parse_index_cards(index_html)
         self.assertGreaterEqual(len(cards), 5)
-        repos = {c.repo_name for c in cards}
-        self.assertTrue({"bio-os", "3d-game-shaders-for-beginners", "tb3", "Saul", "game"} <= repos)
+        repos = [c.repo_name for c in cards]
+        self.assertEqual(repos[:2], ["Saul", "tb3"])
+        self.assertTrue({"bio-os", "3d-game-shaders-for-beginners", "tb3", "Saul", "game"} <= set(repos))
         issues = cp.check_index_cards(ROOT, cards)
         self.assertEqual(issues, [])
+
+    def test_parses_both_h2_and_h3_card_headings(self) -> None:
+        html_doc = """
+        <section>
+          <h2>Original</h2>
+          <ul>
+            <li>
+              <img src="context.svg" width="144" height="96" alt="">
+              <div class="caption"><span>Personal AI</span><a class="source" href="https://github.com/qianyizhang/Saul" aria-label="Source for Saul">Source</a></div>
+              <h3><a href="https://qianyizhang.github.io/Saul/">Saul</a></h3>
+              <p>Collect reading notes and prompts locally.</p>
+            </li>
+          </ul>
+        </section>
+        <ul>
+          <li>
+            <img src="life.svg" width="144" height="96" alt="">
+            <div class="caption"><span>Biology</span><a class="source" href="https://github.com/qianyizhang/bio-os" aria-label="Source for Life">Source</a></div>
+            <h2><a href="https://qianyizhang.github.io/bio-os/">Life</a></h2>
+            <p>Explore biology through interactive journeys.</p>
+          </li>
+        </ul>
+        """
+        cards = cp.parse_index_cards(html_doc)
+        self.assertEqual([c.repo_name for c in cards], ["Saul", "bio-os"])
+        self.assertEqual([c.title for c in cards], ["Saul", "Life"])
 
     def test_flags_missing_backlink_github_favicon_and_description(self) -> None:
         broken_html = """<!doctype html>

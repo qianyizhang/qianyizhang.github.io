@@ -179,7 +179,7 @@ class _IndexCardParser(HTMLParser):
             if "source" in classes:
                 self._current["repo_url"] = href
                 self._current["source_aria_label"] = attr_map.get("aria-label", "").strip()
-            elif "h2" in self._tag_stack:
+            elif "h2" in self._tag_stack or "h3" in self._tag_stack:
                 self._current["live_url"] = href
                 self._capture = "title"
                 self._chunks = []
