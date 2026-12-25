@@ -7,7 +7,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-header, footer, .identity, h2 a, .caption {
+header, footer, .identity, .header-actions, h2 a, .caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -17,12 +17,30 @@ header, footer, .identity, h2 a, .caption {
 header, footer { flex-wrap: wrap; padding-block: 1rem; }
 header { border-bottom: 1px solid var(--line); }
 .identity { font-weight: 650; letter-spacing: -.035em; font-size: 1.125rem; }
+.header-actions { gap: .9rem; }
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  min-width: 2.6rem;
+  padding: 0 .6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font: 500 .8125rem/1 var(--sans);
+  cursor: pointer;
+}
+.lang-btn:hover { color: var(--primary); border-color: var(--primary); }
+.lang-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 h1 {
   margin: clamp(2rem, 5vw, 4rem) 0;
   font: 400 var(--display)/1.05 var(--serif);
   letter-spacing: -.055em;
 }
-h1 span { color: var(--signature); }
+:lang(zh) h1 { letter-spacing: -.01em; line-height: 1.15; }
+h1 > span:last-child { color: var(--signature); }
 
 ul {
   list-style: none;
