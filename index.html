@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project index · qianyizhang</title>
-  <meta name="description" content="Explore qianyizhang’s GitHub Pages projects and their source code.">
+  <title>Selected projects · qianyizhang</title>
+  <meta name="description" content="Explore the tools I built for reading with AI, testing coding agents on medical images and practicing ultrasound with 3D tissue models.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="design/tokens.css">
   <link rel="stylesheet" href="style.css">
@@ -27,13 +27,13 @@
   </header>
 
   <main>
-    <h1><span data-zh="项目索引">Project index</span><span aria-hidden="true" data-zh="。">.</span></h1>
+    <h1><span data-zh="项目选集">Selected projects</span><span aria-hidden="true" data-zh="。">.</span></h1>
 
     <section class="work-group work-group--original" aria-labelledby="heading-original">
       <div class="group-head">
         <h2 id="heading-original"><span class="group-dot" aria-hidden="true"></span><span data-zh="原创">Original</span>
         </h2>
-        <p class="group-note" data-zh="从自己的问题出发、从零构建的工具与研究。">Tools and research built from my own ideas.</p>
+        <p class="group-note" data-zh="我为阅读、AI 评测和超声学习开发的工具。">Tools I built for reading, AI evaluation and ultrasound practice.</p>
       </div>
       <ul role="list" class="work-list work-list--original">
         <li>
@@ -47,8 +47,12 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="将阅读笔记、划词查询和常用提示词留在本地，供任何 AI 随时调用。">Collect reading notes, lookups, and prompts in a local personal
-            context layer.</p>
+          <p data-zh="阅读时随手查词、做批注，下次和 AI 讨论时就能直接引用原文和笔记。">Look up a phrase as you read, then bring the passage and your notes into your next AI conversation.</p>
+          <details>
+            <summary data-zh="下次怎么用上这些笔记？">How can I reuse what I read?</summary>
+            <p data-zh="我让 Chrome 扩展 Saul 和 macOS 应用 EZ 共用一个本地资料库。读文章时存下的段落、释义和批注，在 Mac 上随时能翻到。过几天，选出两篇文章的笔记，就能让 AI 对比两位作者的分歧。">I built Saul for Chrome and EZ for macOS around one local library. Save a passage and its explanation as you read. Days later, select notes from two articles in EZ and ask an agent where the authors disagree.</p>
+            <a href="https://qianyizhang.github.io/Saul/#4" data-zh="查看共用资料库 ↗">See the shared library ↗</a>
+          </details>
         </li>
         <li>
           <img src="tasks.svg" width="144" height="96" alt="" fetchpriority="high">
@@ -61,13 +65,17 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="寻找能真正难倒 AI 智能体的医学影像任务。">Follow the search for a medical imaging task that challenges AI agents.
-          </p>
+          <p data-zh="从追踪血管到对齐两次肺部扫描，通过 13 项医学影像任务看看编程智能体能做到哪一步。">See where coding agents struggle on 13 medical imaging tasks, from tracing vessels to matching lung scans.</p>
+          <details>
+            <summary data-zh="整体误差变小，就算通过了吗？">Why did the better result still fail?</summary>
+            <p data-zh="评测时，我既看整体误差，也看偏差最大的那个点。同一例肺部 CT，第二次尝试时，智能体拿到了更完整的影像，也换了策略。均方根误差从 12.73 毫米降到 2.60 毫米，但八个标志点中仍有一个偏差超过 5 毫米，所以没有通过。">I designed the test to catch errors that an overall score can hide. On one lung CT case, a second run with more image data and a new strategy cut RMS error from 12.73 to 2.60 mm. One of eight landmarks was still more than 5 mm off.</p>
+            <a href="https://qianyizhang.github.io/tb3/#/ladders/spatial-registration?task=task-1b-deform-lung" data-zh="对比肺部扫描结果 ↗">Compare the lung scans ↗</a>
+          </details>
         </li>
         <li>
           <img src="ultrasound.svg" width="144" height="96" alt="" fetchpriority="high">
           <div class="caption">
-            <span data-zh="解剖学">Anatomy</span>
+            <span data-zh="医学模拟">Medical simulation</span>
             <a class="source" href="https://github.com/qianyizhang/med-assets"
               aria-label="Source for Ultrasound Anatomy" data-zh="源码" data-zh-aria="查看超声解剖源码">Source</a>
           </div>
@@ -75,8 +83,12 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="在三维解剖区域中练习超声切面、解剖标志与探头角度。">Practice ultrasound anatomy, landmarks, and probe angles across 3D
-            regions.</p>
+          <p data-zh="我做了一个超声模拟器，能根据探头的位置和角度，从三维组织模型实时生成超声图像。">I built a simulator that turns 3D tissue models into ultrasound images in real time as you move a virtual probe.</p>
+          <details>
+            <summary data-zh="三维模型如何变成超声图像？">How does a model become a scan?</summary>
+            <p data-zh="我生成并精修了九个部位的三维组织模型，编写了模拟回声、散斑和声影的渲染器。44 组练习都可以对照同一切面的组织分布和超声图像。试着转动探头，看看同一根颈动脉为什么有时像个圆，有时像条长管。">I generated and refined the anatomy for nine regions, then wrote a renderer that simulates echoes, speckle and acoustic shadows. Each of the 44 guides lets you compare a scan with the same slice of anatomy. Rotate the probe to see why the same artery looks round in one view and tubular in another.</p>
+            <a href="https://qianyizhang.github.io/med-assets/#carotid/0/0" data-zh="试扫颈动脉 ↗">Try the carotid guide ↗</a>
+          </details>
         </li>
       </ul>
     </section>
@@ -84,8 +96,7 @@
     <section class="work-group work-group--studies" aria-labelledby="heading-studies">
       <div class="group-head">
         <h2 id="heading-studies" data-zh="改编">Remixes</h2>
-        <p class="group-note" data-zh="借他人创意做的复现、改编与日常练习。">Recreations and remixes of others’ ideas, built to learn and
-          practice.</p>
+        <p class="group-note" data-zh="从别人的作品出发，动手改编，边做边学。">Studies I made by adapting other people’s work.</p>
       </div>
       <ul role="list" class="work-list work-list--studies">
         <li>
@@ -154,18 +165,19 @@
         en: el.getAttribute('aria-label') || '',
         zh: el.dataset.zhAria,
       }));
+      const examples = document.querySelectorAll('.work-list--original details a');
       const META = {
         en: {
           htmlLang: 'en',
-          title: 'Project index · qianyizhang',
-          desc: 'Explore qianyizhang’s GitHub Pages projects and their source code.',
+          title: 'Selected projects · qianyizhang',
+          desc: 'Explore the tools I built for reading with AI, testing coding agents on medical images and practicing ultrasound with 3D tissue models.',
           toggle: '中文',
           toggleAria: '切换为中文',
         },
         zh: {
           htmlLang: 'zh-Hans',
-          title: '项目索引 · qianyizhang',
-          desc: '浏览 qianyizhang 的 GitHub Pages 项目与源码。',
+          title: '项目选集 · qianyizhang',
+          desc: '我做的阅读工具、医学影像智能体评测和三维超声模拟器，附交互演示与源码。',
           toggle: 'EN',
           toggleAria: 'Switch language to English',
         },
@@ -189,6 +201,11 @@
         if (desc) desc.content = m.desc;
         for (const item of nodes) item.el.textContent = item[lang];
         for (const item of ariaNodes) item.el.setAttribute('aria-label', item[lang]);
+        for (const link of examples) {
+          const url = new URL(link.href);
+          url.searchParams.set('lang', lang);
+          link.href = url.href;
+        }
         if (btn) {
           btn.textContent = m.toggle;
           btn.setAttribute('aria-label', m.toggleAria);
