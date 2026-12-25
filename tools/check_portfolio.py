@@ -49,6 +49,10 @@ DEFAULT_LOCAL_SOURCES: dict[str, dict[str, list[str]]] = {
         "html": ["site/index.html"],
         "extra_link_sources": [],
     },
+    "med-assets": {
+        "html": ["sites/workbench/guides/dist/index.html", "sites/workbench/guides/index.html"],
+        "extra_link_sources": ["sites/workbench/guides/main.js"],
+    },
     "game": {
         "html": ["dist/index.html", "index.html"],
         "extra_link_sources": [

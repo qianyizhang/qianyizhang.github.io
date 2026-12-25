@@ -41,10 +41,13 @@ class PortfolioCheckTests(unittest.TestCase):
     def test_parses_real_index_cards(self) -> None:
         index_html = (ROOT / "index.html").read_text(encoding="utf-8")
         cards = cp.parse_index_cards(index_html)
-        self.assertGreaterEqual(len(cards), 5)
+        self.assertGreaterEqual(len(cards), 6)
         repos = [c.repo_name for c in cards]
-        self.assertEqual(repos[:2], ["Saul", "tb3"])
-        self.assertTrue({"bio-os", "3d-game-shaders-for-beginners", "tb3", "Saul", "game"} <= set(repos))
+        self.assertEqual(repos[:3], ["Saul", "tb3", "med-assets"])
+        self.assertTrue(
+            {"bio-os", "3d-game-shaders-for-beginners", "tb3", "Saul", "med-assets", "game"}
+            <= set(repos)
+        )
         issues = cp.check_index_cards(ROOT, cards)
         self.assertEqual(issues, [])
 
