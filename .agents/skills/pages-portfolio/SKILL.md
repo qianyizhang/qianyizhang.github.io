@@ -13,7 +13,7 @@ Run from `qianyizhang.github.io`:
 
 ```sh
 python3 tools/check_portfolio.py --repos-dir .. --github
-python3 tools/check_portfolio.py --live --github --browser
+python3 tools/check_portfolio.py --repos-dir .. --live --github --browser
 ```
 
 Enforced rules:
@@ -59,4 +59,4 @@ Templates live in [scaffolds/](../../../scaffolds/) (`index-card.html`, `card-ar
 
 1. `python3 -m unittest discover -s tests` passes.
 2. `python3 tools/check_portfolio.py --repos-dir .. --github` reports 0 errors.
-3. Each modified repo's build/test gate passes, and after deploy `python3 tools/check_portfolio.py --live --github --browser` reports 0 errors.
+3. Each modified repo's build/test gate passes, and after deploy the live browser audit above reports 0 errors.

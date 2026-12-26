@@ -40,7 +40,7 @@ header { border-block-end: 1px solid var(--line); }
 main { counter-reset: project; }
 
 h1 {
-  margin-block: clamp(2rem, 4.5vw, 3.5rem) clamp(1.5rem, 3.5vw, 2.5rem);
+  margin-block: clamp(1.5rem, 3.5vw, 2.625rem) clamp(1.25rem, 2.5vw, 2rem);
   font: 400 var(--display)/1.05 var(--serif);
   letter-spacing: -.055em;
 }
@@ -124,9 +124,9 @@ h1 > span:last-child { color: var(--signature); }
   position: relative;
   counter-increment: project;
   display: grid;
-  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-rows: auto auto auto auto auto 1fr;
   grid-template-rows: subgrid;
-  grid-row: span 5;
+  grid-row: span 6;
   row-gap: 0;
   align-content: start;
 }
@@ -167,7 +167,7 @@ h1 > span:last-child { color: var(--signature); }
 }
 
 .caption, footer { color: var(--muted); font: var(--caption)/1.5 var(--mono); }
-.work-list--original .caption { margin-block-start: .75rem; }
+.work-list--original .caption { margin-block-start: .375rem; }
 .work-list--studies .caption { margin: 0; }
 .caption span { letter-spacing: .055em; text-transform: uppercase; }
 .caption span::before { content: counter(project, decimal-leading-zero) " / "; }
@@ -209,9 +209,10 @@ header a, footer a, .source {
   font: 500 .875rem/1.4 var(--sans);
 }
 .work-list--studies .source { min-block-size: 2.25rem; }
+.source { flex: none; }
 
 h3 a { color: inherit; }
-.work-list--original h3 a::before {
+.work-list h3 a::before {
   content: "";
   position: absolute;
   inset: 0 auto auto 0;
@@ -219,10 +220,9 @@ h3 a { color: inherit; }
   aspect-ratio: 3 / 2;
 }
 .work-list--studies h3 a::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  inline-size: 10.5rem;
+  grid-area: 1 / 1 / 4 / 2;
+  inset-block: 0;
+  margin-block: auto;
 }
 
 a svg { flex: none; inline-size: .9em; block-size: .9em; color: var(--primary); }
@@ -248,8 +248,9 @@ footer { border-block-start: 1px solid var(--line); padding-block-end: 2rem; }
     row-gap: 2.25rem;
   }
   .work-list--original li {
-    display: block;
     grid-row: auto;
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .work-list--studies li {
@@ -258,12 +259,24 @@ footer { border-block-start: 1px solid var(--line); padding-block-end: 2rem; }
     padding-block: 1.125rem;
   }
   .work-list--studies li img { align-self: start; }
-  .work-list--studies h3 a::before { inline-size: 28%; }
+  .work-list--studies h3 a::before { margin-block: 0; }
   .work-list--studies .source { min-block-size: 2.75rem; }
 }
 
+@media (32rem < width <= 50rem) {
+  .work-list--original li {
+    grid-template-columns: 36% minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+  .work-list--original li img { grid-row: 1 / 6; }
+  .work-list--original h3 a::before { grid-area: 1 / 1 / 6 / 2; }
+  .work-list--original .caption { margin-block-start: 0; }
+}
+
 @media (max-width: 32rem) {
-  .work-list--studies li img { grid-row: 1 / 3; }
+  .work-list--studies li img,
+  .work-list--studies h3 a::before { grid-row: 1 / 3; }
   .work-list--studies p { grid-column: 1 / -1; }
   .work-list--studies .caption { flex-wrap: wrap; gap: 0 .25rem; }
   .work-list--studies .caption span { font-size: .6875rem; }
@@ -272,7 +285,7 @@ footer { border-block-start: 1px solid var(--line); padding-block-end: 2rem; }
 
 /* A short build note stays with the example it explains. */
 .work-list--original details {
-  margin-block-start: 1rem;
+  margin-block-start: .25rem;
   border-block-start: 1px solid var(--line);
   align-self: start;
 }
@@ -309,7 +322,8 @@ summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; 
   color: var(--muted);
   font-size: .925rem;
 }
-.work-list--original details a {
+.example {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   min-block-size: 2.75rem;

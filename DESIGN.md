@@ -20,6 +20,7 @@ Keep the avatar square for upload. Its internal margins accommodate a circular c
 Load [design/tokens.css](design/tokens.css) before [style.css](style.css). Tokens follow the system appearance. Use paper and ink for reading, muted ink for descriptive text, primary green for actions and focus, and orange for the title period. Keep the original colors of project figures.
 
 - Use serif type for the page and section titles, system sans for project titles and summaries, and mono for category labels.
-- Group original work above remixes: show 3:2 original illustrations in prominent multi-column showcase cards above 50rem (stacked feature cards below that), and remixes in quiet compact horizontal rows underneath (with full-width descriptions through 32rem).
+- Group original work above remixes. Show the original projects in three columns above 50rem. Stack the cards at smaller widths, placing each 3:2 illustration beside the text until 32rem, then above it. Keep the example link visible when the explanation is closed.
+- Keep remixes in compact horizontal rows with full-width descriptions through 32rem.
 - Make the title and figure one destination. Keep the source link separately keyboard accessible. Number projects continuously across sections.
 - Test both color schemes, narrow screens, keyboard focus and long labels. Keep the page usable directly from disk without scripts or a build step.

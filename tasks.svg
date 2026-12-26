@@ -1,20 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 96" fill="none" stroke="#a94416">
-  <path fill="#ffe3c8" stroke="none" d="M0 0h144v96H0z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="none">
+  <path fill="#ffe3c8" d="M0 0h180v120H0z"/>
   <defs>
-    <g id="cube" stroke-linejoin="round" stroke-width="1.4">
-      <path fill="#fff2de" d="M0 -10 18 0 0 10 -18 0Z"/>
-      <path fill="#ffad6e" d="M-18 0 0 10V31L-18 21Z"/>
-      <path fill="#be4814" d="M18 0 0 10V31L18 21Z"/>
+    <!-- Schematic transverse slices and branching vessels -->
+    <g id="slice" stroke="#a94416" stroke-width="1.6">
+      <rect x="-36" y="-37" width="72" height="74" rx="5" fill="#fff4e4"/>
+      <ellipse rx="31" ry="24" fill="#ffc28e"/>
+      <path fill="#b94a19" d="M-5-16C-16-23-30-8-26 7S-10 21-7 15C-5 11-12 6-9 0S1-12-5-16Z"/>
+      <path fill="#b94a19" d="M5-16C16-23 30-8 26 7S10 21 7 15C5 11 12 6 9 0S-1-12 5-16Z"/>
+      <path stroke="#ffe4bf" stroke-width="1.25" stroke-linecap="round"
+            d="M-9 0-17-4-21-3M-17-4l1-7M-13-2l-6 9 1 5M-19 7l-4 1M9 0l8-4 5 2M17-4l-1-7M13-2l6 9-1 5M19 7l4 1"/>
+      <circle cy="15" r="4" fill="#fff4e4"/>
+      <path stroke-linecap="round" d="M-29-30h7M22 30h7"/>
     </g>
   </defs>
-  <use href="#cube" x="72" y="16"/>
-  <use href="#cube" x="52" y="27"/>
-  <use href="#cube" x="92" y="27"/>
-  <use href="#cube" x="32" y="38"/>
-  <use href="#cube" x="72" y="38"/>
-  <use href="#cube" x="112" y="38"/>
-  <use href="#cube" x="52" y="49"/>
-  <use href="#cube" x="92" y="49"/>
-  <use href="#cube" x="72" y="60"/>
-  <use href="#cube" x="72" y="15"/>
+  <use href="#slice" x="48" y="60"/>
+  <use href="#slice" x="132" y="60"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#a94416" stroke-width="1.5" stroke-dasharray="2 4" d="M65 35V24q0-12 12-12h60q12 0 12 12v10"/>
+    <path stroke="#a94416" stroke-width="1.6" d="m145 30 4 5 4-5"/>
+    <g stroke="#fff" stroke-width="1.5">
+      <circle cx="65" cy="56" r="5"/>
+      <circle cx="149" cy="56" r="5"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="65" cy="56" r="1.6"/>
+      <circle cx="149" cy="56" r="1.6"/>
+    </g>
+    <path stroke="#ffb66e" stroke-width="2.2" d="m143 63 6 6m0-6-6 6"/>
+  </g>
 </svg>

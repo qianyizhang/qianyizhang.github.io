@@ -4,10 +4,10 @@
 
 ## Add a project
 
-1. Copy one `<li>` in [index.html](index.html). The list is curated by hand.
-2. Update the category, title, description, published URL, repository URL and source link’s accessible label. Replace the illustration with a 3:2 SVG or reuse an existing one.
-3. Open the file in a browser. Check both links and tab through the page.
-4. Commit and push to `main`. GitHub Pages publishes the repository root. Check the [deployment](https://github.com/qianyizhang/qianyizhang.github.io/actions) and the live index.
+1. Copy one `<li>` from the matching group in [index.html](index.html). The list is curated by hand.
+2. Update both languages, the published and repository URLs, and the source link’s accessible label. For original projects, include a direct example link and a short expandable explanation. Use a 3:2 SVG for the illustration.
+3. Open the file in a browser. Tab through the page and check the links in both languages.
+4. When ready to publish, push to `main`. The [Pages workflow](.github/workflows/pages.yml) stages public files in `_site`. Check the [deployment](https://github.com/qianyizhang/qianyizhang.github.io/actions) and the live index.
 
 ## Check and scaffold
 

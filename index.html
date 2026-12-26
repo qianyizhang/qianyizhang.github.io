@@ -47,11 +47,11 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="阅读时随手查词、做批注，下次和 AI 讨论时就能直接引用原文和笔记。">Look up a phrase as you read, then bring the passage and your notes into your next AI conversation.</p>
+          <p data-zh="在 Chrome 里摘录两篇文章的段落，再用 Mac 上的 EZ 让 AI 对照原文，找出两位作者的分歧。">Save passages from two articles in Chrome, then ask AI on your Mac to pinpoint where the authors disagree.</p>
+          <a class="example" href="https://qianyizhang.github.io/Saul/#4" data-zh="查看共用资料库 ↗">See the shared library ↗</a>
           <details>
-            <summary data-zh="下次怎么用上这些笔记？">How can I reuse what I read?</summary>
-            <p data-zh="我让 Chrome 扩展 Saul 和 macOS 应用 EZ 共用一个本地资料库。读文章时存下的段落、释义和批注，在 Mac 上随时能翻到。过几天，选出两篇文章的笔记，就能让 AI 对比两位作者的分歧。">I built Saul for Chrome and EZ for macOS around one local library. Save a passage and its explanation as you read. Days later, select notes from two articles in EZ and ask an agent where the authors disagree.</p>
-            <a href="https://qianyizhang.github.io/Saul/#4" data-zh="查看共用资料库 ↗">See the shared library ↗</a>
+            <summary data-zh="笔记怎么带进 AI 对话？">How do notes reach the chat?</summary>
+            <p data-zh="我让 Chrome 扩展 Saul 和 macOS 应用 EZ 共用一个本地资料库。Saul 把原文、释义和批注存在一起。在 EZ 里选中几条笔记，就能把它们一起发给 AI。">I built Saul and EZ around one local library. Saul saves the passage alongside your lookups and comments. In EZ, select the notes you want to share with the AI.</p>
           </details>
         </li>
         <li>
@@ -65,11 +65,11 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="从追踪血管到对齐两次肺部扫描，通过 13 项医学影像任务看看编程智能体能做到哪一步。">See where coding agents struggle on 13 medical imaging tasks, from tracing vessels to matching lung scans.</p>
+          <p data-zh="我用 13 项医学影像任务评测编程智能体。在肺部 CT 配准中，误差从 12.73 毫米降到 2.60 毫米，仍未达标。">Explore 13 imaging tasks for coding agents. One agent cut CT alignment error from 12.73 to 2.60&nbsp;mm and still failed.</p>
+          <a class="example" href="https://qianyizhang.github.io/tb3/#/ladders/spatial-registration?task=task-1b-deform-lung" data-zh="对比肺部扫描结果 ↗">Compare the lung scans ↗</a>
           <details>
-            <summary data-zh="整体误差变小，就算通过了吗？">Why did the better result still fail?</summary>
-            <p data-zh="评测时，我既看整体误差，也看偏差最大的那个点。同一例肺部 CT，第二次尝试时，智能体拿到了更完整的影像，也换了策略。均方根误差从 12.73 毫米降到 2.60 毫米，但八个标志点中仍有一个偏差超过 5 毫米，所以没有通过。">I designed the test to catch errors that an overall score can hide. On one lung CT case, a second run with more image data and a new strategy cut RMS error from 12.73 to 2.60 mm. One of eight landmarks was still more than 5 mm off.</p>
-            <a href="https://qianyizhang.github.io/tb3/#/ladders/spatial-registration?task=task-1b-deform-lung" data-zh="对比肺部扫描结果 ↗">Compare the lung scans ↗</a>
+            <summary data-zh="为什么还是没通过？">Why did the better result fail?</summary>
+            <p data-zh="第二次尝试时，智能体拿到了更完整的影像，也换了策略。均方根误差降了下来，但我还要求每个标志点的偏差都不超过 5 毫米。八个点中，有一个偏了 6.41 毫米。">The second run used more image data and a different strategy. That lowered the root mean square error, but I also set a 5 mm limit for each landmark. One of the eight was 6.41 mm off.</p>
           </details>
         </li>
         <li>
@@ -83,11 +83,11 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="我做了一个超声模拟器，能根据探头的位置和角度，从三维组织模型实时生成超声图像。">I built a simulator that turns 3D tissue models into ultrasound images in real time as you move a virtual probe.</p>
+          <p data-zh="转动虚拟探头，看同一根颈动脉从圆形变成长管。44 组练习都能对照超声图像和同一切面的三维解剖结构。">Rotate a virtual probe to see an artery change from a circle to a tube. Compare scans with 3D anatomy in 44 guides.</p>
+          <a class="example" href="https://qianyizhang.github.io/med-assets/#carotid/0/0" data-zh="试扫颈动脉 ↗">Try the carotid guide ↗</a>
           <details>
-            <summary data-zh="三维模型如何变成超声图像？">How does a model become a scan?</summary>
-            <p data-zh="我生成并精修了九个部位的三维组织模型，编写了模拟回声、散斑和声影的渲染器。44 组练习都可以对照同一切面的组织分布和超声图像。试着转动探头，看看同一根颈动脉为什么有时像个圆，有时像条长管。">I generated and refined the anatomy for nine regions, then wrote a renderer that simulates echoes, speckle and acoustic shadows. Each of the 44 guides lets you compare a scan with the same slice of anatomy. Rotate the probe to see why the same artery looks round in one view and tubular in another.</p>
-            <a href="https://qianyizhang.github.io/med-assets/#carotid/0/0" data-zh="试扫颈动脉 ↗">Try the carotid guide ↗</a>
+            <summary data-zh="三维模型如何变成超声图像？">How is the scan generated?</summary>
+            <p data-zh="我生成并精修了九个部位的三维组织模型。移动探头时，我写的渲染器会根据当前切面的组织分布，实时模拟回声、散斑和声影。">I generated and refined 3D tissue models for nine regions. As you move the probe, the renderer I wrote simulates echoes, speckle and acoustic shadows from the tissues in that slice.</p>
           </details>
         </li>
       </ul>
@@ -118,10 +118,10 @@
           <div class="caption">
             <span data-zh="图形学">Graphics</span>
             <a class="source" href="https://github.com/qianyizhang/3d-game-shaders-for-beginners"
-              aria-label="Source for 3D Game Shaders" data-zh="源码" data-zh-aria="查看 3D 游戏着色器源码">Source</a>
+              aria-label="Source for 3D Game Shaders for Beginners" data-zh="源码" data-zh-aria="查看 3D 游戏着色器入门源码">Source</a>
           </div>
-          <h3><a href="https://qianyizhang.github.io/3d-game-shaders-for-beginners/"><span data-zh="3D 游戏着色器">3D Game
-                Shaders</span> <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+          <h3><a href="https://qianyizhang.github.io/3d-game-shaders-for-beginners/"><span data-zh="3D 游戏着色器入门">3D Game
+                Shaders for Beginners</span> <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"
                 stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
@@ -165,7 +165,7 @@
         en: el.getAttribute('aria-label') || '',
         zh: el.dataset.zhAria,
       }));
-      const examples = document.querySelectorAll('.work-list--original details a');
+      const projectLinks = document.querySelectorAll('.work-list h3 a, .example');
       const META = {
         en: {
           htmlLang: 'en',
@@ -201,7 +201,7 @@
         if (desc) desc.content = m.desc;
         for (const item of nodes) item.el.textContent = item[lang];
         for (const item of ariaNodes) item.el.setAttribute('aria-label', item[lang]);
-        for (const link of examples) {
+        for (const link of projectLinks) {
           const url = new URL(link.href);
           url.searchParams.set('lang', lang);
           link.href = url.href;
@@ -216,6 +216,11 @@
         const next = current === 'en' ? 'zh' : 'en';
         apply(next);
         try { localStorage.setItem('lang', next); } catch { }
+        const url = new URL(location.href);
+        if (url.searchParams.has('lang')) {
+          url.searchParams.set('lang', next);
+          history.replaceState(history.state, '', url);
+        }
       });
     })();
   </script>

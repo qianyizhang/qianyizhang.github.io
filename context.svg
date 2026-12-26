@@ -1,14 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 96" fill="none">
-  <path fill="#f2efe6" d="M0 0h144v96H0z"/>
-  <g stroke="#296e59" stroke-width="1.5" stroke-linejoin="round">
-    <rect x="20" y="18" width="66" height="62" rx="4" fill="#faf8f2"/>
-    <rect x="29" y="29" width="32" height="5" rx="2" fill="#cde1d7" stroke="none"/>
-    <path stroke="#8fa69b" stroke-linecap="round" d="M29 41h46M29 49h40M29 57h44M29 65h28"/>
-    <path stroke="#296e59" stroke-width="2" stroke-linecap="round" d="M29 34h32"/>
-    <rect x="64" y="34" width="60" height="44" rx="5" fill="#ffffff"/>
-    <path stroke="#cde1d7" stroke-width="1.5" d="M64 46h60"/>
-    <circle cx="72" cy="40" r="2" fill="#296e59" stroke="none"/>
-    <path stroke="#296e59" stroke-linecap="round" d="M78 40h22"/>
-    <path stroke="#8fa69b" stroke-linecap="round" d="M72 55h42M72 62h34M72 69h20"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="none">
+  <path fill="#f2efe6" d="M0 0h180v120H0z"/>
+  <g stroke="#296e59" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- A passage in the reader -->
+    <rect x="22" y="16" width="81" height="82" rx="5" fill="#fffdf7"/>
+    <path stroke="#acc6b8" d="M23 29h79"/>
+    <path stroke-width="2.8" stroke-dasharray=".1 5" d="M30 22.5h11"/>
+    <path stroke-width="3" d="M33 40h31"/>
+    <path stroke="#8fa69b" d="M33 49h41M33 73h31M33 81h26M33 89h17"/>
+    <rect x="29" y="54" width="39" height="12" rx="2" fill="#c4e5d3" stroke="none"/>
+    <path d="M33 60h31"/>
+    <path stroke-dasharray="2 4" d="M70 56q12 0 12-10v-2q0-8 8-8h28q8 0 8 8v5"/>
+    <path d="m121 44 5 5 5-5"/>
+    <!-- The saved passage quoted in a conversation -->
+    <path fill="#fff" d="M80 55h68q8 0 8 8v20q0 8-8 8h-9l-13 9v-9H80q-8 0-8-8V63q0-8 8-8Z"/>
+    <path fill="#296e59" d="M90 64q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/>
+    <path stroke="#8fa69b" d="M105 78h31M105 84h22"/>
+    <rect x="101" y="61" width="39" height="12" rx="2" fill="#c4e5d3" stroke="none"/>
+    <path d="M105 67h31"/>
   </g>
 </svg>
