@@ -6,7 +6,7 @@ Editorial, copy, and layout preferences for `qianyizhang.github.io` and all link
 
 - **Separate original work from remixes.** When a page holds both original ideas and studies/remixes of others’ work, split them into explicit groups and make original work visually primary (larger scale, stronger framing, top placement).
 - **Keep group labels terse.** Prefer plain labels like `Original` / `Remixes` (`原创` / `改编`) over padded titles.
-- **Give each group a one-sentence description.** State plainly what the group is and why it exists.
+- **Skip subtitles on the project index.** Let the project summaries speak for each group.
 - **Credit inspirations honestly.** On remix or study pages, acknowledge the source clearly without pretending it is original or hiding original work beside it.
 
 ## 2. Bilingual copy (EN & ZH)

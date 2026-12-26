@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Selected projects · qianyizhang</title>
-  <meta name="description" content="Explore the tools I built for reading with AI, testing coding agents on medical images and practicing ultrasound with 3D tissue models.">
+  <meta name="description" content="Tools for reading with AI, testing coding agents on medical images and practicing ultrasound.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="design/tokens.css">
   <link rel="stylesheet" href="style.css">
@@ -30,11 +30,7 @@
     <h1><span data-zh="项目选集">Selected projects</span><span aria-hidden="true" data-zh="。">.</span></h1>
 
     <section class="work-group work-group--original" aria-labelledby="heading-original">
-      <div class="group-head">
-        <h2 id="heading-original"><span class="group-dot" aria-hidden="true"></span><span data-zh="原创">Original</span>
-        </h2>
-        <p class="group-note" data-zh="我为阅读、AI 评测和超声学习开发的工具。">Tools I built for reading, AI evaluation and ultrasound practice.</p>
-      </div>
+      <h2 id="heading-original"><span class="group-dot" aria-hidden="true"></span><span data-zh="原创">Original</span></h2>
       <ul role="list" class="work-list work-list--original">
         <li>
           <img src="context.svg" width="144" height="96" alt="" fetchpriority="high">
@@ -47,11 +43,11 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="在 Chrome 里摘录两篇文章的段落，再用 Mac 上的 EZ 让 AI 对照原文，找出两位作者的分歧。">Save passages from two articles in Chrome, then ask AI on your Mac to pinpoint where the authors disagree.</p>
+          <p data-zh="在 Chrome 里摘录原文，在 Mac 上问 AI 两位作者的分歧在哪。">Save passages in Chrome. Ask AI on your Mac where two authors disagree.</p>
           <a class="example" href="https://qianyizhang.github.io/Saul/#4" data-zh="查看共用资料库 ↗">See the shared library ↗</a>
           <details>
-            <summary data-zh="笔记怎么带进 AI 对话？">How do notes reach the chat?</summary>
-            <p data-zh="我让 Chrome 扩展 Saul 和 macOS 应用 EZ 共用一个本地资料库。Saul 把原文、释义和批注存在一起。在 EZ 里选中几条笔记，就能把它们一起发给 AI。">I built Saul and EZ around one local library. Saul saves the passage alongside your lookups and comments. In EZ, select the notes you want to share with the AI.</p>
+            <summary data-zh="怎么引用笔记？">How do I share notes?</summary>
+            <p data-zh="Saul 把原文、释义和批注存到本地。在 EZ 里选中笔记，就能发给 AI。">Saul saves passages, definitions and notes locally. In EZ, choose what to share with AI.</p>
           </details>
         </li>
         <li>
@@ -65,11 +61,11 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="我用 13 项医学影像任务评测编程智能体。在肺部 CT 配准中，误差从 12.73 毫米降到 2.60 毫米，仍未达标。">Explore 13 imaging tasks for coding agents. One agent cut CT alignment error from 12.73 to 2.60&nbsp;mm and still failed.</p>
+          <p data-zh="编程智能体把 CT 配准误差从 12.73 毫米降到 2.60 毫米，仍未达标。">A coding agent cut CT alignment error from 12.73 to 2.60&nbsp;mm and still failed.</p>
           <a class="example" href="https://qianyizhang.github.io/tb3/#/ladders/spatial-registration?task=task-1b-deform-lung" data-zh="对比肺部扫描结果 ↗">Compare the lung scans ↗</a>
           <details>
-            <summary data-zh="为什么还是没通过？">Why did the better result fail?</summary>
-            <p data-zh="第二次尝试时，智能体拿到了更完整的影像，也换了策略。均方根误差降了下来，但我还要求每个标志点的偏差都不超过 5 毫米。八个点中，有一个偏了 6.41 毫米。">The second run used more image data and a different strategy. That lowered the root mean square error, but I also set a 5 mm limit for each landmark. One of the eight was 6.41 mm off.</p>
+            <summary data-zh="为什么没通过？">Why did it fail?</summary>
+            <p data-zh="这项测试要求八个标志点的偏差都不超过 5 毫米，其中一个偏了 6.41 毫米。">All eight landmarks had to be within 5&nbsp;mm of their targets. One was 6.41&nbsp;mm off.</p>
           </details>
         </li>
         <li>
@@ -83,21 +79,18 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="转动虚拟探头，看同一根颈动脉从圆形变成长管。44 组练习都能对照超声图像和同一切面的三维解剖结构。">Rotate a virtual probe to see an artery change from a circle to a tube. Compare scans with 3D anatomy in 44 guides.</p>
+          <p data-zh="转动虚拟探头，观察同一根颈动脉的横切面和纵切面。">Rotate a virtual probe to see an artery in cross section and lengthwise.</p>
           <a class="example" href="https://qianyizhang.github.io/med-assets/#carotid/0/0" data-zh="试扫颈动脉 ↗">Try the carotid guide ↗</a>
           <details>
-            <summary data-zh="三维模型如何变成超声图像？">How is the scan generated?</summary>
-            <p data-zh="我生成并精修了九个部位的三维组织模型。移动探头时，我写的渲染器会根据当前切面的组织分布，实时模拟回声、散斑和声影。">I generated and refined 3D tissue models for nine regions. As you move the probe, the renderer I wrote simulates echoes, speckle and acoustic shadows from the tissues in that slice.</p>
+            <summary data-zh="图像怎么生成？">How does it work?</summary>
+            <p data-zh="模拟器根据三维组织模型实时生成回声。44 组练习都可对照超声图像和解剖切面。">The simulator models echoes from 3D tissue in real time. Each of the 44 guides pairs a scan with its anatomical slice.</p>
           </details>
         </li>
       </ul>
     </section>
 
     <section class="work-group work-group--studies" aria-labelledby="heading-studies">
-      <div class="group-head">
-        <h2 id="heading-studies" data-zh="改编">Remixes</h2>
-        <p class="group-note" data-zh="从别人的作品出发，动手改编，边做边学。">Studies I made by adapting other people’s work.</p>
-      </div>
+      <h2 id="heading-studies" data-zh="改编">Remixes</h2>
       <ul role="list" class="work-list work-list--studies">
         <li>
           <img src="life.svg" width="144" height="96" alt="">
@@ -110,8 +103,7 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="在 Bio OS 中通过交互式三维旅程与短片探索生命科学。">Explore biology through interactive journeys and short films in Bio
-            OS.</p>
+          <p data-zh="通过互动三维模型和短片探索生命。">Explore biology through 3D models and short films.</p>
         </li>
         <li>
           <img src="shaders.svg" width="144" height="96" alt="">
@@ -125,8 +117,7 @@
                 stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="在五个交互式 WebGL 场景中对比光照与着色器效果。">Compare lighting and shader effects across five interactive WebGL
-            scenes.</p>
+          <p data-zh="在五个 WebGL 场景中对比光影。">Compare lighting across five WebGL scenes.</p>
         </li>
         <li>
           <img src="games.svg" width="144" height="96" alt="">
@@ -139,8 +130,7 @@
                 aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg></a></h3>
-          <p data-zh="在浏览器中畅玩六款用于研究规则与策略的卡牌、战术与动作游戏。">Play six browser card, tactics, and action games built to study
-            rules.</p>
+          <p data-zh="在浏览器里玩六款游戏。">Play six games in your browser.</p>
         </li>
       </ul>
     </section>
@@ -170,14 +160,14 @@
         en: {
           htmlLang: 'en',
           title: 'Selected projects · qianyizhang',
-          desc: 'Explore the tools I built for reading with AI, testing coding agents on medical images and practicing ultrasound with 3D tissue models.',
+          desc: desc?.content,
           toggle: '中文',
           toggleAria: '切换为中文',
         },
         zh: {
           htmlLang: 'zh-Hans',
           title: '项目选集 · qianyizhang',
-          desc: '我做的阅读工具、医学影像智能体评测和三维超声模拟器，附交互演示与源码。',
+          desc: 'AI 阅读工具、医学影像智能体评测和超声模拟器。',
           toggle: 'EN',
           toggleAria: 'Switch language to English',
         },
