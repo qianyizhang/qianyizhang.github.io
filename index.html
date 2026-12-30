@@ -87,41 +87,54 @@
           </details>
         </li>
       </ul>
-    </section>
 
-    <section id="zqy" class="work-group rotation-test" aria-labelledby="heading-zqy">
-      <div class="video-heading">
-        <h2 id="heading-zqy"><span class="group-dot" aria-hidden="true"></span><span data-zh="ZQY 旋转测试">ZQY rotation test</span></h2>
-        <a href="zqy.mp4" data-zh="单独播放（12 秒）↗">Open video (12s) ↗</a>
-      </div>
-      <figure>
-        <video controls playsinline preload="metadata" loading="lazy" width="1920" height="880"
-          src="zqy.mp4" poster="zqy.webp" aria-labelledby="heading-zqy" aria-describedby="zqy-caption"></video>
-        <figcaption id="zqy-caption" data-zh="我让四个模型各弯一根圆杆，换三个角度看，轮廓要依次像 Z、Q、Y。看看 Terra 那个写反的 Z，一转就成了清晰的 Q。">I asked four models to bend a single rod so it reads as Z, Q and Y from three angles. Watch Terra’s backwards Z turn into a clear Q.</figcaption>
-      </figure>
-      <details>
-        <summary data-zh="提示词与 token 用量">Prompt and token counts</summary>
-        <div class="test-notes">
-          <div>
-            <blockquote lang="en">Make one rigid sculpture from a smooth, continuous rounded rod. Its silhouette should read Z, Q, and Y from different angles. Show it rotating. Use satin ivory fading into ocean blue, one copper tip, and soft studio shadows on dark slate.</blockquote>
-            <p data-zh="四个模型都独立完成，推理强度设为中等。视频调整了转速，让 Z、Q、Y 分别在第 0、4、8 秒对齐。Luna 的圆杆有时会转出画面，Sol 和 Astra 的三个字母都能辨认。">Each model worked independently at medium reasoning effort. I aligned the turns at 0, 4 and 8 seconds for Z, Q and Y. Luna’s rod sometimes leaves the frame. Sol and Astra both show all three letters.</p>
-          </div>
-          <div>
-            <table aria-label="Tokens per run" data-zh-aria="每次运行的 token 用量">
-              <thead>
-                <tr><th scope="col" data-zh="模型">Model</th><th scope="col" data-zh="输出">Output</th><th scope="col" data-zh="总计">Total</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Luna</th><td>5,480</td><td>382,889</td></tr>
-                <tr><th scope="row">Terra</th><td>5,854</td><td>698,801</td></tr>
-                <tr><th scope="row">Sol</th><td>23,281</td><td>2,705,355</td></tr>
-                <tr><th scope="row">Astra</th><td>6,320</td><td>772,124</td></tr>
-              </tbody>
-            </table>
-            <p data-zh="用量只计入视频中展示的那次运行。Astra 跑了两次，这里选了第一次。输出含推理 token，总计含缓存输入。">Counts cover only the runs shown. For Astra, I chose the first of two runs. Output includes reasoning. Totals include cached input.</p>
-          </div>
+      <article id="zqy" class="side-note" aria-labelledby="heading-zqy">
+        <a class="watch" href="zqy.mp4">
+          <img src="zqy.webp" width="1080" height="360" alt="Z, Q, Y">
+          <span><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg>
+            <span data-zh="看四个模型怎么做">Watch four models try</span>
+            <small data-zh="12 秒">12s</small>
+          </span>
+        </a>
+        <div class="note-copy">
+          <h3 id="heading-zqy" data-zh="一根线，三个字母">One rod, three initials</h3>
+          <p><span data-zh="本来只想给主页做张封面，结果有了自己的「">I wanted a new profile banner and ended up with my own </span><a href="https://simonwillison.net/2024/oct/25/pelicans-on-a-bicycle/" data-zh="骑自行车的鹈鹕">pelican on a bicycle</a><span data-zh="」测试。给模型一根杆子，能不能把它弯成我的姓名缩写？一个角度看是 Z，转一下是 Q，再转一下是 Y。"> test. Can a model bend one rod into my initials? I want to see a Z from one angle, a Q from another and a Y from a third.</span></p>
+          <p data-zh="看看 Astra 这版的铜色尖端。它在 Z 的右下角，转到 Q 时藏在了背后，再一转，又冒到了 Y 的左上角。">Follow the copper tip in Astra’s version. It ends the Z, slips behind the curve of the Q, then pops up on the left arm of the Y.</p>
         </div>
-      </details>
+
+        <dialog id="comparison" closedby="any" aria-labelledby="comparison-title">
+          <form method="dialog">
+            <h3 id="comparison-title" data-zh="四个模型的 Z、Q、Y">Z, Q and Y across four models</h3>
+            <button type="submit" data-zh="关闭">Close</button>
+          </form>
+          <video controls playsinline preload="none" width="1920" height="880" src="zqy.mp4"
+            aria-labelledby="comparison-title" aria-describedby="comparison-note"></video>
+          <p id="comparison-note" data-zh="留意第二个模型 Terra。它的 Z 写反了，转过来却是个清晰的 Q。">Watch Terra, second from the left. Its backwards Z turns into a clear Q.</p>
+          <details>
+            <summary data-zh="提示词与 token 用量">Prompt and token counts</summary>
+            <div class="test-notes">
+              <div>
+                <blockquote lang="en">Make one rigid sculpture from a smooth, continuous rounded rod. Its silhouette should read Z, Q, and Y from different angles. Show it rotating. Use satin ivory fading into ocean blue, one copper tip, and soft studio shadows on dark slate.</blockquote>
+                <p data-zh="四个模型都独立完成，推理强度设为中等。视频调整了转速，让 Z、Q、Y 分别在第 0、4、8 秒对齐。Luna 的圆杆有时会转出画面，Sol 和 Astra 的三个字母都能辨认。">Each model worked independently at medium reasoning effort. I aligned the turns at 0, 4 and 8 seconds for Z, Q and Y. Luna’s rod sometimes leaves the frame. Sol and Astra both show all three letters.</p>
+              </div>
+              <div>
+                <table aria-label="Tokens per run" data-zh-aria="每次运行的 token 用量">
+                  <thead>
+                    <tr><th scope="col" data-zh="模型">Model</th><th scope="col" data-zh="输出">Output</th><th scope="col" data-zh="总计">Total</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Luna</th><td>5,480</td><td>382,889</td></tr>
+                    <tr><th scope="row">Terra</th><td>5,854</td><td>698,801</td></tr>
+                    <tr><th scope="row">Sol</th><td>23,281</td><td>2,705,355</td></tr>
+                    <tr><th scope="row">Astra</th><td>6,320</td><td>772,124</td></tr>
+                  </tbody>
+                </table>
+                <p data-zh="用量只计入视频中展示的那次运行。Astra 跑了两次，这里选了第一次。输出含推理 token，总计含缓存输入。">Counts cover only the runs shown. For Astra, I chose the first of two runs. Output includes reasoning. Totals include cached input.</p>
+              </div>
+            </div>
+          </details>
+        </dialog>
+      </article>
     </section>
 
     <section class="work-group work-group--studies" aria-labelledby="heading-studies">
@@ -178,6 +191,24 @@
 
   <script>
     (() => {
+      const comparison = document.getElementById('comparison');
+      const watch = document.querySelector('.watch');
+      const video = comparison.querySelector('video');
+      if (comparison.showModal) {
+        watch.setAttribute('aria-haspopup', 'dialog');
+        watch.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          comparison.showModal();
+          comparison.scrollTop = 0;
+          video.play().catch(() => { /* Native controls remain available. */ });
+        });
+        comparison.addEventListener('close', () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      }
+
       const btn = document.getElementById('lang-toggle');
       const desc = document.querySelector('meta[name="description"]');
       const nodes = [...document.querySelectorAll('[data-zh]')].map((el) => ({
