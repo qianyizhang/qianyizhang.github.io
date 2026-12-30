@@ -48,7 +48,7 @@ h1 {
 h1 > span:last-child { color: var(--signature); }
 
 .work-group { padding-block-start: 1.125rem; }
-.work-group--original {
+.work-group--original, .rotation-test {
   border-block-start: 2px solid var(--ink);
   padding-block-end: clamp(2.5rem, 5vw, 4rem);
 }
@@ -66,7 +66,7 @@ h1 > span:last-child { color: var(--signature); }
   font-weight: 400;
 }
 
-.work-group--original h2 {
+.work-group--original h2, .rotation-test h2 {
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   line-height: 1.2;
   letter-spacing: -.025em;
@@ -184,7 +184,7 @@ h1 > span:last-child { color: var(--signature); }
 }
 
 a { color: var(--primary); text-decoration: none; text-underline-offset: .22em; }
-header a, footer a, .source {
+header a, footer a, .source, .video-heading a {
   display: inline-flex;
   gap: .35rem;
   align-items: center;
@@ -210,7 +210,7 @@ h3 a { color: inherit; }
 
 a svg { flex: none; inline-size: .9em; block-size: .9em; color: var(--primary); }
 a:hover, a:focus-visible { color: var(--primary); text-decoration: underline; }
-a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+a:focus-visible, video:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 footer { border-block-start: 1px solid var(--line); padding-block-end: 2rem; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -260,13 +260,55 @@ footer { border-block-start: 1px solid var(--line); padding-block-end: 2rem; }
   .work-list--studies .source { font-size: .8125rem; }
 }
 
-/* A short build note stays with the example it explains. */
-.work-list--original details {
+.video-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-block-end: .875rem;
+}
+.video-heading h2, .rotation-test figure, .test-notes blockquote { margin: 0; }
+.rotation-test video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 24 / 11;
+  border-radius: var(--radius);
+  background: #101720;
+}
+.rotation-test figcaption {
+  margin-block: .875rem;
+  text-wrap: pretty;
+}
+.test-notes {
+  display: grid;
+  gap: var(--gap);
+  padding-block-start: .75rem;
+  font-size: .925rem;
+}
+@media (width > 50rem) {
+  .test-notes { grid-template-columns: 3fr 2fr; }
+}
+.test-notes blockquote { font: 1.125rem/1.5 var(--serif); }
+.test-notes table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.test-notes :is(th, td) {
+  padding-block: .25rem;
+  border-block-end: 1px solid var(--line);
+  text-align: end;
+}
+.test-notes th:first-child { text-align: start; }
+
+details {
   margin-block-start: .25rem;
   border-block-start: 1px solid var(--line);
   align-self: start;
 }
-.work-list--original summary {
+summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -279,7 +321,7 @@ footer { border-block-start: 1px solid var(--line); padding-block-end: 2rem; }
   cursor: pointer;
 }
 summary::-webkit-details-marker { display: none; }
-.work-list--original summary::after {
+summary::after {
   content: "";
   inline-size: .48rem;
   block-size: .48rem;
@@ -289,12 +331,12 @@ summary::-webkit-details-marker { display: none; }
   margin-inline-end: .3rem;
   flex: none;
 }
-.work-list--original details[open] summary::after {
+details[open] summary::after {
   transform: translateY(.12rem) rotate(225deg);
 }
 summary:hover { text-decoration: underline; text-underline-offset: .22em; }
 summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-.work-list--original details p {
+details p, .work-list details p {
   margin: .4rem 0 0;
   color: var(--muted);
   font-size: .925rem;

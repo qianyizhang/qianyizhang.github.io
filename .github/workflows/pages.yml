@@ -6,6 +6,8 @@ on:
     paths:
       - 'index.html'
       - 'style.css'
+      - 'zqy.mp4'
+      - 'zqy.webp'
       - '*.svg'
       - 'design/tokens.css'
       - '.nojekyll'
@@ -40,7 +42,7 @@ jobs:
       - name: Stage public site files only
         run: |
           mkdir -p _site/design
-          cp index.html style.css .nojekyll *.svg _site/
+          cp index.html style.css .nojekyll *.svg zqy.mp4 zqy.webp _site/
           cp design/tokens.css _site/design/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
